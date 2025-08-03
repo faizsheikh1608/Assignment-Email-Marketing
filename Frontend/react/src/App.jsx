@@ -50,7 +50,7 @@ function App() {
 
   const start = async () => {
     const result = await axios.post(
-      `https://assignment-email-marketing.onrender.com/${campaignIdRef.current}`
+      `https://assignment-email-marketing.onrender.com/execute/${campaignIdRef.current}`
     );
 
     alert('campaign start');
