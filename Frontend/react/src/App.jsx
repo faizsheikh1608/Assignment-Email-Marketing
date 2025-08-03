@@ -24,9 +24,12 @@ function App() {
     }
     setOpenModel(true);
     //ading sequence
-    const campaign = await axios.post('http://localhost:3333/campaign', {
-      name: `campaign_${Date.now()}`,
-    });
+    const campaign = await axios.post(
+      'https://assignment-email-marketing.onrender.com/campaign',
+      {
+        name: `campaign_${Date.now()}`,
+      }
+    );
 
     campaignIdRef.current = campaign.data.data._id;
 
@@ -36,15 +39,18 @@ function App() {
     };
 
     console.log('Sending payload', payload);
-    await axios.post('http://localhost:3333/sequence', {
-      sequence: data,
-      campaignId: campaignIdRef.current,
-    });
+    await axios.post(
+      'https://assignment-email-marketing.onrender.com/sequence',
+      {
+        sequence: data,
+        campaignId: campaignIdRef.current,
+      }
+    );
   };
 
   const start = async () => {
     const result = await axios.post(
-      `http://localhost:3333/execute/${campaignIdRef.current}`
+      `https://assignment-email-marketing.onrender.com/${campaignIdRef.current}`
     );
 
     alert('campaign start');
@@ -150,10 +156,13 @@ function App() {
             ></input>
             <button
               onClick={async () => {
-                const user = await axios.post('http://localhost:3333/user', {
-                  mail: email,
-                  campaignId: campaignIdRef.current,
-                });
+                const user = await axios.post(
+                  'https://assignment-email-marketing.onrender.com/user',
+                  {
+                    mail: email,
+                    campaignId: campaignIdRef.current,
+                  }
+                );
                 setEmail('');
               }}
             >
